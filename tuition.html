@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COSMOS Digital Academy | Expert Tutoring Services</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #0f1b3d 0%, #1a2b5f 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: #6c63ff;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo-text p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            color: #d0d7ff;
+        }
+        
+        .contact-info {
+            text-align: right;
+        }
+        
+        .contact-info p {
+            margin-bottom: 5px;
+            font-size: 0.95rem;
+        }
+        
+        .contact-info i {
+            margin-right: 8px;
+            color: #6c63ff;
+        }
+        
+        .whatsapp-link {
+            display: inline-block;
+            background-color: #25D366;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 5px;
+        }
+        
+        .whatsapp-link:hover {
+            background-color: #128C7E;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.98)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .hero-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .hero-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .hero-text h2 {
+            font-size: 2.5rem;
+            color: #0f1b3d;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+        
+        .hero-text p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #6c63ff;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+        }
+        
+        .cta-button:hover {
+            background: #5752d4;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(108, 99, 255, 0.4);
+        }
+        
+        .hero-image {
+            flex: 1;
+            min-width: 300px;
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Subjects Section */
+        .subjects {
+            padding: 3rem 0;
+            background-color: white;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .section-title {
+            text-align: center;
+            color: #0f1b3d;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: #6c63ff;
+            border-radius: 2px;
+        }
+        
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .subject-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #6c63ff;
+            transition: all 0.3s ease;
+        }
+        
+        .subject-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .subject-card h3 {
+            color: #0f1b3d;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .subject-card ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .subject-card li {
+            padding: 5px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .subject-card li:last-child {
+            border-bottom: none;
+        }
+        
+        .subject-card i {
+            color: #6c63ff;
+            margin-right: 8px;
+        }
+        
+        /* Curriculums Section */
+        .curriculums {
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+        
+        .curriculum-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+        }
+        
+        .curriculum-card {
+            flex: 1;
+            min-width: 250px;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .curriculum-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .curriculum-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .british { color: #c8102e; }
+        .australian { color: #012169; }
+        .american { color: #3c3b6e; }
+        
+        /* About Tutor */
+        .about-tutor {
+            padding: 3rem 0;
+            background-color: white;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .tutor-info {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 30px;
+        }
+        
+        .tutor-text {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .tutor-text h3 {
+            color: #0f1b3d;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+        
+        .tutor-qualifications {
+            flex: 1;
+            min-width: 250px;
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+        }
+        
+        .tutor-qualifications h4 {
+            color: #0f1b3d;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: #0f1b3d;
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 2rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: #6c63ff;
+        }
+        
+        .footer-section ul {
+            list-style-type: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section a:hover {
+            color: #6c63ff;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .contact-info {
+                text-align: center;
+            }
+            
+            .hero-text h2 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>COSMOS Digital Academy</h1>
+                        <p>Digital Learning for the Modern Student</p>
+                    </div>
+                </div>
+                <div class="contact-info">
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp: +92 334 5573298</p>
+                    <a href="https://wa.me/923345573298" target="_blank" class="whatsapp-link">
+                        <i class="fab fa-whatsapp"></i> Message on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2>Launch Your Academic Success with COSMOS</h2>
+                    <p>Personalized digital tutoring for O-Level and A-Level students across Computer Science, Mathematics, Sciences, Geography, Portuguese, and cutting-edge subjects like AI & Robotics. Tailored to British, Australian, and American curriculums.</p>
+                    <p>Experience the future of education with our interactive digital platform designed to help students achieve stellar results.</p>
+                    <a href="#contact" class="cta-button">Start Your Free Trial Lesson</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Digital Learning at COSMOS Academy">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subjects Section -->
+    <section class="subjects">
+        <div class="container">
+            <h2 class="section-title">Our Digital Learning Subjects</h2>
+            <div class="subjects-grid">
+                <div class="subject-card">
+                    <h3><i class="fas fa-laptop-code"></i> Computer Science & IT</h3>
+                    <ul>
+                        <li>Computer Science (O/A Level)</li>
+                        <li>Information & Communication Technology</li>
+                        <li>Artificial Intelligence (AI)</li>
+                        <li>Robotics & Automation</li>
+                    </ul>
+                </div>
+                
+                <div class="subject-card">
+                    <h3><i class="fas fa-code"></i> Programming Languages</h3>
+                    <ul>
+                        <li>Python Programming</li>
+                        <li>Java Programming</li>
+                        <li>C++ Programming</li>
+                        <li>Web Development</li>
+                    </ul>
+                </div>
+                
+                <div class="subject-card">
+                    <h3><i class="fas fa-calculator"></i> Mathematics</h3>
+                    <ul>
+                        <li>Mathematics (O/A Level)</li>
+                        <li>Additional Mathematics</li>
+                        <li>Further Mathematics</li>
+                        <li>Statistics</li>
+                    </ul>
+                </div>
+                
+                <div class="subject-card">
+                    <h3><i class="fas fa-flask"></i> Science Subjects</h3>
+                    <ul>
+                        <li>Physics (O/A Level)</li>
+                        <li>Chemistry (O/A Level)</li>
+                        <li>Biology (O/A Level)</li>
+                        <li>Environmental Science</li>
+                    </ul>
+                </div>
+                
+                <div class="subject-card">
+                    <h3><i class="fas fa-globe-americas"></i> Humanities & Languages</h3>
+                    <ul>
+                        <li>Geography (O/A Level)</li>
+                        <li>Portuguese Language</li>
+                        <li>English Language & Literature</li>
+                        <li>History</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Curriculums Section -->
+    <section class="curriculums">
+        <div class="container">
+            <h2 class="section-title">Curriculum Specializations</h2>
+            <div class="curriculum-cards">
+                <div class="curriculum-card">
+                    <div class="curriculum-icon british">
+                        <i class="fas fa-landmark"></i>
+                    </div>
+                    <h3>British Curriculum</h3>
+                    <p>Specialized in Cambridge, Edexcel, and AQA examination boards for both O-Level (IGCSE/GCSE) and A-Level subjects.</p>
+                </div>
+                
+                <div class="curriculum-card">
+                    <div class="curriculum-icon australian">
+                        <i class="fas fa-kiwi-bird"></i>
+                    </div>
+                    <h3>Australian Curriculum</h3>
+                    <p>Expertise in Australian curriculum standards and assessment requirements for Years 10-12.</p>
+                </div>
+                
+                <div class="curriculum-card">
+                    <div class="curriculum-icon american">
+                        <i class="fas fa-flag-usa"></i>
+                    </div>
+                    <h3>American Curriculum</h3>
+                    <p>Proficient in US High School Diploma requirements, Advanced Placement (AP), and SAT Subject Tests.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Academy Section -->
+    <section class="about-tutor">
+        <div class="container">
+            <h2 class="section-title">About COSMOS Digital Academy</h2>
+            <div class="tutor-info">
+                <div class="tutor-text">
+                    <h3>Digital Learning Reimagined</h3>
+                    <p>COSMOS Digital Academy brings cutting-edge educational technology to traditional tutoring. Our platform combines expert instruction with interactive digital tools to create an engaging learning experience that resonates with today's students.</p>
+                    <p>We specialize in making complex STEM subjects accessible and exciting, with a particular focus on Computer Science, Programming, AI, and Robotics. Our tutors are not only subject matter experts but also trained in digital pedagogy to maximize online learning effectiveness.</p>
+                    <p>All lessons are conducted through our interactive platform featuring virtual whiteboards, real-time coding environments, collaborative tools, and AI-powered progress tracking.</p>
+                </div>
+                <div class="tutor-qualifications">
+                    <h4>Our Digital Advantages</h4>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> Interactive Virtual Classrooms</li>
+                        <li><i class="fas fa-check-circle"></i> Real-time Coding Environments</li>
+                        <li><i class="fas fa-check-circle"></i> AI-Powered Progress Tracking</li>
+                        <li><i class="fas fa-check-circle"></i> 24/7 Access to Learning Materials</li>
+                        <li><i class="fas fa-check-circle"></i> Gamified Learning Modules</li>
+                        <li><i class="fas fa-check-circle"></i> Digital Certification</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Contact COSMOS</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Digital Academy - Online Worldwide</p>
+                    <p><i class="fab fa-whatsapp"></i> WhatsApp: +92 334 5573298</p>
+                    <a href="https://wa.me/923345573298" target="_blank" class="whatsapp-link" style="display: inline-block; margin-top: 10px;">
+                        <i class="fab fa-whatsapp"></i> Chat with Us
+                    </a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#subjects">Subjects</a></li>
+                        <li><a href="#curriculums">Curriculums</a></li>
+                        <li><a href="#about">About COSMOS</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Popular Subjects</h3>
+                    <ul>
+                        <li><a href="#cs">Computer Science</a></li>
+                        <li><a href="#python">Python Programming</a></li>
+                        <li><a href="#ai">AI & Robotics</a></li>
+                        <li><a href="#math">Mathematics</a></li>
+                        <li><a href="#ict">ICT</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section" id="contact">
+                    <h3>Start Your Journey</h3>
+                    <p>Ready to launch your academic success? Book a free 45-minute trial lesson to experience the COSMOS difference.</p>
+                    <a href="https://wa.me/923345573298?text=Hi!%20I'm%20interested%20in%20a%20free%20trial%20lesson%20at%20COSMOS%20Digital%20Academy" target="_blank" class="cta-button" style="display: inline-block; margin-top: 10px; font-size: 0.9rem; padding: 10px 20px;">Book Free Trial via WhatsApp</a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 COSMOS Digital Academy. All rights reserved. | Digital Learning for O-Level & A-Level Students</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // WhatsApp button functionality
+        document.querySelectorAll('.cta-button, .whatsapp-link').forEach(button => {
+            if(button.getAttribute('href') && button.getAttribute('href').includes('wa.me')) {
+                // These are WhatsApp links, let them work normally
+                return;
+            }
+            
+            button.addEventListener('click', function(e) {
+                if(this.getAttribute('href') === '#') {
+                    e.preventDefault();
+                    // Open WhatsApp with pre-filled message
+                    const message = "Hi! I'm interested in learning more about COSMOS Digital Academy and would like to book a free trial lesson.";
+                    window.open(`https://wa.me/923345573298?text=${encodeURIComponent(message)}`, '_blank');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
